@@ -1,0 +1,6 @@
+{% extends "slots/select.html" %}
+{% block 'option' %} 
+    {% for doctor in doctors %}
+        <option value="{{ doctor.id }}"> {{ doctor.person.fullname }} </option>
+    {% endfor %}
+{% endblock %}

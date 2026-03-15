@@ -1,0 +1,27 @@
+{% include 'components/th.html' with text='Nome' %}
+{% include 'components/th.html' with text='Bilhete' %}
+{% include 'components/th.html' with text='Telefone' %}
+{% if parm_user %}
+    {% include 'components/th.html' with text='Telefone(2)' cls='d-none' %}
+{% endif %}
+{% include 'components/th.html' with text='Nascimento' %}
+{% include 'components/th.html' with text='Gênero' %}
+{% include 'components/th.html' with text='Estado' %}
+{% if parm_user %}
+
+{% if is_doctor %}
+    {% include 'components/th.html' with text='Nº Ordem' %}
+{% endif %}
+
+  {% include 'components/th.html' with text='Pai' %}
+  {% include 'components/th.html' with text='Mãe' %}
+  {% include 'components/th.html' with text='Bairro' %}
+  {% include 'components/th.html' with text='Residência' %}
+  {% include 'components/th.html' with text='Ponto referência' %}
+  {% include 'components/th.html' with text='Médico' %}
+{% endif %}
+{% include 'components/th.html' with text='Instituição' %}
+{% if is_doctor %}
+    {% include 'components/th.html' with text='Nº Ordem' %}
+{% endif %}
+

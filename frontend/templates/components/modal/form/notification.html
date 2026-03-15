@@ -1,0 +1,38 @@
+{% extends "slots/modal.html" %}
+{% block 'body' %} 
+<section class="row">
+   <div class="col-md-12 p-1">
+      {% include 'components/select/institution.html' with label="Instituição:" id="institution" required=True  %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/select/patient.html' with label="Paciente:" id="patient" required=True  %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/select/laboratory-technician.html' with label="Técnico de laboratório:" id="laboratoryTechnician" required=True  %}
+   </div>   
+   <div class="col-md-6 p-1">
+      {% include 'components/select/sickness.html' with label="Doença:" id="sickness" required=True  %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/input-date.html' with label="Data obeservação:" id="observationDate" required=True %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/select/situation.html' with label="Situação:" id="situation" required=True  %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/input-date.html' with label="Data manifestação:" id="manifestationDate" required=True %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/select/classification.html' with label="Classificação:" id="classification" required=True  %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/input-date.html' with label="Data notificação:" id="notificationDate" required=True %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/input.html' with label="Número de vacinas:" id="numberOfVaccines" type="number" required=True min=1 %}
+   </div>
+   <div class="col-md-6 p-1">
+      {% include 'components/input-date.html' with label="Data vacinação:" id="vaccinationDate" required=True %}
+   </div>
+</section>
+{% endblock %}

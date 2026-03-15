@@ -1,0 +1,70 @@
+{% extends "layouts/elegant.html" %}
+  
+{% block 'breadcrumb' %} 
+    {% include 'components/breadcrumb-item.html' with text=title active=True %}
+{% endblock %}
+{% block 'content' %} 
+    <section class="main-panel white-block d-block gap-1 w-100">
+        
+        {% if store %}
+          {% include 'components/button-modal.html' with text='Adicionar' icon="plus" %}
+        {% endif %}
+
+        <div class="table-responsive table-wrapper mt-3 mb-1 m-auto">
+            <table class="table posts-table text-center">
+                <thead>
+                    <tr>
+                        {% block 'thead' %} {% endblock %}
+
+                        {% if update and delete %}
+                          {% include 'components/th.html' with text='Acção' icon="tool" colspan=2 %}
+                        {% elif update or delete %}
+                          {% include 'components/th.html' with text='Acção' icon="tool" colspan=1 %}
+                        {% endif %}
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    {% block 'tbody' %} {% endblock %}
+                </tbody>
+            </table>
+        </div>
+
+        <nav aria-label="Page navigation example">
+            <ul class="pagination pagination-sm">
+             {% if data.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ data.previous_page_number }}" aria-label="Previous">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="sr-only">Previous</span>
+                </a>
+              </li>
+              {% endif  %}
+
+              {% for num in data.paginator.page_range %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+              {% endfor %}
+            
+              {% if data.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ data.next_page_number }}" aria-label="Next">
+                  <span aria-hidden="true">&raquo;</span>
+                  <span class="sr-only">Next</span>
+                </a>
+              </li>
+              {% endif  %}
+            </ul>
+            <span class="page-item">
+              Página {{ data.number }} de {{ data.paginator.num_pages }}
+            </span>            
+        </nav>
+
+    </section>
+    {% block 'modal' %} {% endblock %}
+{% endblock %}
+
+
+
+

@@ -1,0 +1,4 @@
+<label for="{{ id|default:'' }}" class="form-label">
+    <span>{{ label|default:'' }}</span>
+    {% if required|default:False %} <span class="text-danger">*</span> {% endif %}
+</label>

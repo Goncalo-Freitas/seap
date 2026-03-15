@@ -1,0 +1,6 @@
+{% extends "slots/select.html" %}
+{% block 'option' %} 
+    {% for patient in patients %}
+        <option value="{{ patient.id }}"> {{ patient.person.fullname }} </option>
+    {% endfor %}
+{% endblock %}

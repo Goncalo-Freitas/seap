@@ -1,0 +1,64 @@
+{% extends "layouts/app.html" %}
+{% load static %}
+
+{% block title %}Meu Perfil{% endblock %}
+
+{% block link %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+
+            <div class="text-center mb-4">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px; font-size: 40px;">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <h2 class="mt-3">{{ person.fullname|default:user.username }}</h2>
+                <p class="text-muted mb-0"><i class="bi bi-envelope"></i> {{ user.email }}</p>
+                <p class="text-muted"><i class="bi bi-clock-history"></i> Último login: {{ user.last_login|date:"d/m/Y H:i" }}</p>
+                <a href="{% url 'password_change' %}" class="btn btn-outline-primary btn-sm mt-2">
+                    <i class="bi bi-key"></i> Alterar Senha
+                </a>
+            </div>
+
+            <hr>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-person-vcard"></i> Dados Pessoais</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Nome:</strong> {{ person.fullname }}</li>
+                        <li class="list-group-item"><strong>Bilhete de Identidade:</strong> {{ person.identityCardNumber }}</li>
+                        <li class="list-group-item"><strong>Telefone:</strong> {{ person.phone }}</li>
+                        <li class="list-group-item"><strong>Género:</strong> {{ person.gender }}</li>
+                        <li class="list-group-item"><strong>Estado Civil:</strong> {{ person.maritalStatus }}</li>
+                        <li class="list-group-item"><strong>Data de Nascimento:</strong> {{ person.birthday }}</li>
+                    </ul>
+                </div>
+
+                {% if doctor %}
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-heart-pulse"></i> Dados do Médico</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Número de Ordem:</strong> {{ doctor.order_number }}</li>
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if laboratoryTechnician %}
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-flask"></i> Dados do Técnico de Laboratório</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Função:</strong> Técnico de Laboratório</li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

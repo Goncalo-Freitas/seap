@@ -1,0 +1,179 @@
+{% extends "layouts/elegant.html" %}
+{% load static %}
+
+{% block 'link' %}
+  <link href="{% static 'css/page/dashboard.css' %}" rel="stylesheet"/>
+  <style>
+    .kpi-card {
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+    }
+    .kpi-label {
+      font-size: 14px;
+      color: #666;
+    }
+    .card-graph {
+      border-radius: 10px;
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    h3 {
+      font-weight: 600;
+      color: #333;
+    }
+    h5 {
+      font-weight: 500;
+      margin-bottom: 15px;
+      color: #444;
+    }
+  </style>
+{% endblock %}
+
+{% block 'content' %}
+<div class="container-fluid">
+  <!-- Título -->
+  <div class="row mb-4">
+    <div class="col-12 text-center">
+      <h3>📊 Dashboard Epidemiológico</h3>
+      <p class="text-muted"></p>
+      <hr/>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="row text-center mb-4">
+    <div class="col-md-3 mb-3">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi_today">0</div>
+        <div class="kpi-label">Notificações Hoje</div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi_suspeitos">0</div>
+        <div class="kpi-label">Surtos Suspeitos</div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi_confirmados">0</div>
+        <div class="kpi-label">Surtos Confirmados</div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi_mes">0</div>
+        <div class="kpi-label">Total no Mês</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráficos -->
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card-graph">
+        <h5 class="text-center">Tendência Semanal</h5>
+        <div style="height:280px;">
+          <canvas id="chartTrend"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card-graph">
+        <h5 class="text-center">Distribuição por Doença</h5>
+        <div style="height:280px;">
+          <canvas id="chartDist"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let trendChart = null;
+let distChart = null;
+
+async function carregarDashboard() {
+  const url = "{% url 'dashboard.data_api' %}";
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) {
+      console.error("Erro ao carregar dados do dashboard", resp.status);
+      return;
+    }
+    const data = await resp.json();
+
+    // KPIs
+    document.getElementById("kpi_today").innerText = data.kpis.casos_hoje ?? 0;
+    document.getElementById("kpi_suspeitos").innerText = data.kpis.suspeitos ?? 0;
+    document.getElementById("kpi_confirmados").innerText = data.kpis.confirmados ?? 0;
+    document.getElementById("kpi_mes").innerText = data.kpis.total_mes ?? 0;
+
+    // Tendência Semanal
+    const trendLabels = data.tendencia?.map(t => t.semana) ?? ["-"];
+    const trendValues = data.tendencia?.map(t => t.total) ?? [0];
+
+    if (trendChart) {
+      trendChart.data.labels = trendLabels;
+      trendChart.data.datasets[0].data = trendValues;
+      trendChart.update();
+    } else {
+      trendChart = new Chart(document.getElementById("chartTrend").getContext("2d"), {
+        type: "line",
+        data: {
+          labels: trendLabels,
+          datasets: [{
+            label: "Casos",
+            data: trendValues,
+            borderColor: "#007bff",
+            backgroundColor: "rgba(0, 123, 255, 0.1)",
+            tension: 0.4,
+            fill: true,
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // Distribuição por Doença
+    const distLabels = data.distribuicao?.map(d => d.doenca) ?? ["Sem dados"];
+    const distValues = data.distribuicao?.map(d => d.total) ?? [0];
+
+    if (distChart) {
+      distChart.data.labels = distLabels;
+      distChart.data.datasets[0].data = distValues;
+      distChart.update();
+    } else {
+      distChart = new Chart(document.getElementById("chartDist").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: distLabels,
+          datasets: [{
+            label: "Número de Casos",
+            data: distValues,
+            backgroundColor: "#28a745"
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+  } catch (err) {
+    console.error("Erro no fetch do dashboard:", err);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", carregarDashboard);
+</script>
+{% endblock %}

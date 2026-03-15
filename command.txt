@@ -1,0 +1,37 @@
+Area administative /admin
+
+1- python -m venv venv
+   pip install virtualenv
+2- venv/Scripts/activate (bash)
+   venv/Scripts/activate.bat (cmd)
+   venv/Scripts/Activate.ps1 (PowerShell)
+3- pip install django
+4- django-admin startproject setup .
+5- python manage.py runserver
+
+criando um app (ou módulo)
+6- python manage.py startapp persons
+
+criando as migrations
+7- python manage.py makemigrations
+
+criando as migrate no banco de dados
+8- python manage.py migrate
+
+criando um usuario super para aréa administrativa do django
+9- python manage.py createsuperuser
+
+populando a base dados com informações
+10- python manage.py seed
+
+pip install django-role-permissions
+pip install nanoid
+pip install unidecode
+
+para criar os arquivos de dependência do projecto
+pip freeze > requirements.txt
+
+def item_list(request):
+    items = Item.objects.all().values()  # Converte o QuerySet em uma lista de dicionários
+    items_list = list(items)  # Converte o QuerySet de dicionários em uma lista
+    return JsonResponse(items_list, safe=False)
